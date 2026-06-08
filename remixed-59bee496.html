@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xhipment — Digital Freight Forwarder</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --or: #F26522;
+  --or-h: #D9541A;
+  --or-dim: rgba(242,101,34,0.10);
+  --or-b: rgba(242,101,34,0.24);
+  --or-g: rgba(242,101,34,0.18);
+  --nv: #1A2B4A;
+  --nv2: #142238;
+  --nv3: #0D1829;
+  --blk: #06101A;
+  --wh: #FFFFFF;
+  --f1: #F7F8FA;
+  --f2: #EEF0F5;
+  --bd: rgba(0,0,0,0.09);
+  --bd2: rgba(0,0,0,0.14);
+  --t1: #0D1829;
+  --t2: #374155;
+  --t3: #6B7A95;
+  --fh: 'Manrope', sans-serif;
+  --fb: 'Inter', sans-serif;
+  --r: 9px;
+  --rl: 15px;
+  --rx: 20px;
+  --sx: 0 1px 3px rgba(0,0,0,0.07);
+  --sm: 0 4px 16px rgba(0,0,0,0.10);
+  --sl: 0 12px 40px rgba(0,0,0,0.14);
+  --so: 0 4px 20px rgba(242,101,34,0.26);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--fb);background:var(--f1);color:var(--t1);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+button{cursor:pointer;font-family:var(--fb);border:none;outline:none;}
+input,select,textarea{font-family:var(--fb);outline:none;}
+a{text-decoration:none;}
+
+/* PAGES */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;height:62px;background:rgba(255,255,255,0.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 32px;gap:0;}
+nav.scrolled{box-shadow:0 2px 12px rgba(0,0,0,0.08);}
+.n-logo{display:flex;align-items:center;gap:8px;cursor:pointer;flex-shrink:0;}
+.n-logo-mark{width:30px;height:30px;border-radius:7px;background:var(--or);display:flex;align-items:center;justify-content:center;}
+.n-logo-mark svg{display:block;}
+.n-logo-text{font-family:var(--fh);font-size:18px;font-weight:800;color:var(--nv3);letter-spacing:-0.3px;}
+.n-links{display:flex;align-items:stretch;gap:1px;margin-left:28px;height:62px;}
+.n-item{position:relative;display:flex;align-items:center;}
+.n-item > span{display:flex;align-items:center;gap:4px;font-size:13.5px;font-weight:500;color:var(--t2);padding:0 12px;cursor:pointer;transition:color .15s;white-space:nowrap;height:100%;}
+.n-item > span:hover{color:var(--nv3);}
+.n-item > span .caret{font-size:9px;opacity:0.45;margin-top:1px;}
+.n-item:hover > span{color:var(--nv3);}
+
+/* Dropdown panel — bridge prevents gap-triggered close */
+.n-drop{position:absolute;top:62px;left:0;padding-top:6px;opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;transform:translateY(4px);z-index:1000;}
+.n-mega{position:absolute;top:62px;left:-12px;padding-top:6px;opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;transform:translateY(4px);z-index:1000;}
+.n-item:hover .n-drop,.n-item:hover .n-mega{opacity:1;pointer-events:all;transform:translateY(0);}
+.n-drop-inner{background:var(--wh);border:1px solid var(--bd2);border-radius:var(--rl);box-shadow:var(--sl);padding:7px;min-width:230px;}
+.n-mega-inner{background:var(--wh);border:1px solid var(--bd2);border-radius:var(--rl);box-shadow:var(--sl);padding:18px;width:560px;}
+.mg-label{font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--t3);padding:2px 8px 8px;display:block;}
+.mg-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+.mg-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;transition:background .14s;}
+.mg-item:hover{background:var(--f1);}
+.mg-icon{width:32px;height:32px;border-radius:8px;background:var(--or-dim);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.mg-name{font-size:13.5px;font-weight:600;color:var(--nv3);line-height:1.2;}
+.mg-sub{font-size:11.5px;color:var(--t3);margin-top:1px;}
+.mg-sep{grid-column:1/-1;border:none;border-top:1px solid var(--bd);margin:8px 0;}
+.dd-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;transition:background .14s;}
+.dd-item:hover{background:var(--f1);}
+.dd-icon{width:32px;height:32px;border-radius:8px;background:var(--or-dim);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.dd-name{font-size:13.5px;font-weight:600;color:var(--nv3);line-height:1.2;}
+.dd-sub{font-size:11.5px;color:var(--t3);margin-top:1px;}
+.dd-plain{display:block;padding:9px 13px;border-radius:7px;font-size:13.5px;font-weight:500;color:var(--t2);cursor:pointer;transition:all .13s;}
+.dd-plain:hover{background:var(--f1);color:var(--nv3);}
+
+.n-right{display:flex;align-items:center;gap:7px;margin-left:auto;}
+.btn-ghost{font-size:13.5px;font-weight:500;color:var(--t2);background:none;border:none;padding:7px 13px;border-radius:8px;transition:all .14s;}
+.btn-ghost:hover{color:var(--nv3);background:var(--f2);}
+.btn-bl{display:flex;align-items:center;gap:5px;background:var(--nv3);color:var(--wh);border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:all .16s;}
+.btn-bl:hover{background:var(--nv2);}
+.btn-q{background:var(--or);color:var(--wh);border:none;padding:8px 20px;border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .18s;}
+.btn-q:hover{background:var(--or-h);box-shadow:var(--so);}
+
+/* LAYOUT */
+.pb{padding-top:62px;}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
+.sec{padding:76px 32px;}
+.sec-inner{max-width:1160px;margin:0 auto;}
+.bg-wh{background:var(--wh);}
+.bg-f1{background:var(--f1);}
+.bg-nv{background:var(--nv3);}
+.bg-blk{background:var(--blk);}
+
+/* TYPE */
+.ey{font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--or);display:block;margin-bottom:10px;}
+.h1{font-family:var(--fh);font-size:clamp(34px,4vw,52px);font-weight:800;line-height:1.07;letter-spacing:-2px;color:var(--wh);}
+.h1 em{color:var(--or);font-style:normal;}
+.h2{font-family:var(--fh);font-size:clamp(24px,3vw,38px);font-weight:800;line-height:1.1;letter-spacing:-1px;color:var(--nv3);}
+.h2.lt{color:var(--wh);}
+.h3{font-family:var(--fh);font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-0.3px;color:var(--nv3);}
+.body-lg{font-size:16.5px;line-height:1.72;color:var(--t2);}
+.body-md{font-size:14.5px;line-height:1.68;color:var(--t2);}
+.body-sm{font-size:13px;line-height:1.65;color:var(--t3);}
+.body-lg.lt{color:rgba(255,255,255,0.60);}
+.body-md.lt{color:rgba(255,255,255,0.55);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--fb);font-weight:600;border:none;border-radius:9px;cursor:pointer;transition:all .2s;text-decoration:none;white-space:nowrap;}
+.btn-lg{font-size:15px;padding:13px 26px;}
+.btn-md{font-size:14px;padding:10px 20px;}
+.btn-sm{font-size:13px;padding:8px 16px;}
+.btn-or{color:var(--wh);background:var(--or);}
+.btn-or:hover{background:var(--or-h);transform:translateY(-1px);box-shadow:var(--so);}
+.btn-nv{color:var(--wh);background:var(--nv3);}
+.btn-nv:hover{background:var(--nv2);transform:translateY(-1px);}
+.btn-out{color:var(--nv3);background:transparent;border:1.5px solid var(--bd2);}
+.btn-out:hover{border-color:var(--nv3);background:var(--f2);}
+.btn-out-wh{color:var(--wh);background:transparent;border:1.5px solid rgba(255,255,255,0.28);}
+.btn-out-wh:hover{border-color:rgba(255,255,255,0.55);background:rgba(255,255,255,0.07);}
+.btn-wh{color:var(--or);background:var(--wh);}
+.btn-wh:hover{transform:translateY(-1px);box-shadow:var(--sm);}
+
+/* PILL */
+.pill{display:inline-flex;align-items:center;gap:5px;background:var(--or-dim);border:1px solid var(--or-b);border-radius:100px;padding:5px 13px;font-size:12px;font-weight:600;color:var(--or);}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero{background:var(--nv3);position:relative;overflow:hidden;padding:88px 32px 76px;}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(242,101,34,0.09) 1px,transparent 1px);background-size:38px 38px;pointer-events:none;}
+.hero-radial{position:absolute;top:-100px;right:-80px;width:580px;height:580px;background:radial-gradient(circle,rgba(242,101,34,0.11) 0%,transparent 65%);pointer-events:none;}
+.hero-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 410px;gap:56px;align-items:center;position:relative;z-index:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(242,101,34,0.12);border:1px solid rgba(242,101,34,0.26);border-radius:100px;padding:5px 14px;margin-bottom:20px;}
+.hero-tag-dot{width:5px;height:5px;border-radius:50%;background:var(--or);flex-shrink:0;}
+.hero-tag p{font-size:12px;font-weight:600;color:var(--or);}
+.hero-title{font-family:var(--fh);font-size:clamp(34px,4vw,52px);font-weight:800;line-height:1.07;letter-spacing:-2px;color:var(--wh);margin-bottom:18px;}
+.hero-title em{color:var(--or);font-style:normal;}
+.hero-sub{font-size:16.5px;line-height:1.72;color:rgba(255,255,255,0.58);margin-bottom:32px;max-width:500px;}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.hero-stats{display:flex;gap:32px;margin-top:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.09);}
+.hs-n{display:block;font-family:var(--fh);font-size:24px;font-weight:800;color:var(--or);line-height:1;margin-bottom:3px;}
+.hs-l{font-size:11.5px;color:rgba(255,255,255,0.38);}
+
+/* Quote card */
+.qcard{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.11);backdrop-filter:blur(18px);border-radius:var(--rx);padding:28px;}
+.qc-title{font-family:var(--fh);font-size:16px;font-weight:700;color:var(--wh);margin-bottom:3px;}
+.qc-sub{font-size:12.5px;color:rgba(255,255,255,0.40);margin-bottom:18px;}
+.mrow{display:flex;gap:4px;margin-bottom:16px;background:rgba(0,0,0,0.20);border-radius:8px;padding:4px;}
+.mbtn{flex:1;padding:7px 4px;border-radius:5px;border:none;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;color:rgba(255,255,255,0.40);background:none;}
+.mbtn.on{background:var(--or);color:var(--wh);}
+.mbtn:hover:not(.on){color:rgba(255,255,255,0.75);}
+.ql{display:block;font-size:10px;font-weight:700;letter-spacing:0.9px;text-transform:uppercase;color:rgba(255,255,255,0.34);margin-bottom:4px;}
+.qi{width:100%;padding:10px 13px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.10);border-radius:8px;color:var(--wh);font-size:13.5px;transition:all .15s;}
+.qi::placeholder{color:rgba(255,255,255,0.26);}
+.qi:focus{border-color:var(--or);background:rgba(242,101,34,0.08);}
+.qrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px;}
+.qf{margin-bottom:10px;}
+.qbtn{width:100%;padding:13px;background:var(--or);color:var(--wh);border:none;border-radius:9px;font-family:var(--fh);font-size:14.5px;font-weight:700;cursor:pointer;margin-top:12px;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px;}
+.qbtn:hover{background:var(--or-h);box-shadow:var(--so);}
+
+/* ═══════════════════════════════════════
+   TRUST / CERTS BAR
+═══════════════════════════════════════ */
+.cert-bar{background:var(--wh);border-bottom:1px solid var(--bd);padding:13px 32px;display:flex;align-items:center;justify-content:center;gap:32px;overflow-x:auto;flex-wrap:wrap;}
+.ci{display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0;}
+.ci-ico{width:32px;height:32px;border-radius:7px;background:var(--f2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.ci-label{font-size:12.5px;font-weight:600;color:var(--t2);}
+.ci-sep{width:1px;height:24px;background:var(--bd);flex-shrink:0;}
+
+/* ═══════════════════════════════════════
+   TICKER
+═══════════════════════════════════════ */
+.ticker{background:var(--nv);padding:9px 0;overflow:hidden;}
+.ticker-track{display:flex;gap:32px;align-items:center;width:max-content;animation:tick 28s linear infinite;}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.t-item{display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0;}
+.t-item span{font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.60);}
+.t-dot{width:4px;height:4px;border-radius:50%;background:var(--or);flex-shrink:0;}
+
+/* ═══════════════════════════════════════
+   CUSTOMERS & PROGRAMS
+═══════════════════════════════════════ */
+.cust-section{background:var(--wh);padding:36px 32px;}
+.cust-inner{max-width:1160px;margin:0 auto;}
+.cust-label{text-align:center;font-size:11.5px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--t3);margin-bottom:22px;}
+.cust-logos{display:flex;align-items:stretch;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);}
+.cust-logo{flex:1;padding:18px 12px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--bd);cursor:default;transition:background .16s;}
+.cust-logo:last-child{border-right:none;}
+.cust-logo:hover{background:var(--f1);}
+.cust-logo-inner{text-align:center;opacity:0.30;transition:opacity .2s;}
+.cust-logo:hover .cust-logo-inner{opacity:0.80;}
+.cust-logo-name{font-family:var(--fh);font-size:13.5px;font-weight:800;line-height:1.2;}
+.cust-logo-cat{font-size:9.5px;letter-spacing:0.5px;color:var(--t3);margin-top:3px;}
+.prog-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px;flex-wrap:wrap;}
+.prog-label-group{flex-shrink:0;}
+.prog-title{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--t3);}
+.prog-sub{font-size:12.5px;color:var(--t2);margin-top:2px;}
+.prog-badges{display:flex;gap:9px;flex-wrap:wrap;}
+.prog-badge{display:flex;align-items:center;gap:9px;background:var(--f1);border:1px solid var(--bd);border-radius:9px;padding:9px 14px;transition:border-color .15s;}
+.prog-badge:hover{border-color:var(--bd2);}
+.pb-ico{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.pb-name{font-family:var(--fh);font-size:12.5px;font-weight:700;color:var(--nv3);}
+.pb-sub{font-size:11px;color:var(--t3);margin-top:1px;}
+
+/* ═══════════════════════════════════════
+   DIGITAL ECOSYSTEM / DASHBOARD
+═══════════════════════════════════════ */
+.eco-section{background:var(--f1);padding:76px 32px;}
+.eco-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:460px 1fr;gap:60px;align-items:center;}
+.dash-mock{background:linear-gradient(150deg,var(--nv3) 0%,var(--nv2) 100%);border-radius:var(--rx);overflow:hidden;box-shadow:var(--sl);border:1px solid rgba(255,255,255,0.07);}
+.dash-chrome{background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.08);padding:10px 16px;display:flex;align-items:center;gap:8px;}
+.dash-dots{display:flex;gap:5px;}
+.dash-dots span{width:9px;height:9px;border-radius:50%;}
+.d1{background:#FF5F57;}.d2{background:#FEBC2E;}.d3{background:#28C840;}
+.dash-url{flex:1;background:rgba(255,255,255,0.07);border-radius:5px;padding:4px 10px;font-size:11px;color:rgba(255,255,255,0.28);}
+.dash-body{padding:16px;}
+.dash-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;}
+.ds{background:rgba(255,255,255,0.06);border-radius:8px;padding:11px 13px;}
+.ds-n{font-family:var(--fh);font-size:20px;font-weight:800;color:var(--wh);line-height:1;}
+.ds-or{color:var(--or);}
+.ds-l{font-size:10.5px;color:rgba(255,255,255,0.38);margin-top:3px;}
+.ds-d{font-size:10.5px;font-weight:600;margin-top:4px;}
+.ds-up{color:#34D399;}.ds-dn{color:#34D399;}
+.dash-ships{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.dsh{border-radius:8px;padding:11px 13px;}
+.dsh-a{background:rgba(242,101,34,0.09);border:1px solid rgba(242,101,34,0.16);}
+.dsh-b{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);}
+.dsh-id{font-family:var(--fh);font-size:12px;font-weight:700;color:var(--wh);}
+.dsh-rt{font-size:10.5px;color:rgba(255,255,255,0.38);margin-top:2px;}
+.dsh-badge{display:inline-flex;align-items:center;gap:3px;border-radius:100px;padding:2px 8px;margin-top:6px;}
+.dsh-badge.tr{background:rgba(52,211,153,0.12);}.dsh-badge.tr span{font-size:10px;font-weight:700;color:#34D399;}
+.dsh-badge.ch{background:rgba(251,191,36,0.12);}.dsh-badge.ch span{font-size:10px;font-weight:700;color:#FBBF24;}
+.dsh-dot{width:4px;height:4px;border-radius:50%;}
+.dsh-dot.g{background:#34D399;}.dsh-dot.y{background:#FBBF24;}
+.prog-bar-thin{background:rgba(255,255,255,0.07);border-radius:100px;height:3px;margin-top:7px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:100px;}
+.dash-live{background:rgba(255,255,255,0.04);border-radius:8px;padding:10px 12px;}
+.live-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.26);margin-bottom:7px;}
+.live-row{display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.live-row:last-child{border-bottom:none;}
+.live-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.live-dot.g{background:#34D399;}.live-dot.o{background:var(--or);}
+.live-txt{font-size:11px;color:rgba(255,255,255,0.52);flex:1;}
+.live-time{font-size:10px;color:rgba(255,255,255,0.24);flex-shrink:0;}
+
+/* ═══════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════ */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.svc-card{background:var(--wh);border:1px solid var(--bd);border-radius:var(--rl);padding:26px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2.5px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .22s;}
+.svc-card:hover{border-color:var(--or-b);transform:translateY(-2px);box-shadow:var(--sm);}
+.svc-card:hover::after{transform:scaleX(1);}
+.svc-ico{width:44px;height:44px;border-radius:11px;background:var(--f2);display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:16px;transition:background .2s;}
+.svc-card:hover .svc-ico{background:var(--or-dim);}
+.svc-name{font-family:var(--fh);font-size:15.5px;font-weight:700;color:var(--nv3);margin-bottom:7px;}
+.svc-desc{font-size:13.5px;color:var(--t2);line-height:1.65;margin-bottom:16px;}
+.svc-link{font-size:13px;font-weight:600;color:var(--or);display:flex;align-items:center;gap:4px;transition:gap .18s;}
+.svc-card:hover .svc-link{gap:8px;}
+
+/* ═══════════════════════════════════════
+   STATS STRIP
+═══════════════════════════════════════ */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.06);}
+.stat-b{padding:44px 24px;text-align:center;background:var(--nv3);}
+.stat-n{font-family:var(--fh);font-size:40px;font-weight:800;color:var(--or);letter-spacing:-1.5px;line-height:1;display:block;margin-bottom:6px;}
+.stat-l{font-size:13px;color:rgba(255,255,255,0.40);}
+
+/* ═══════════════════════════════════════
+   AI BILLING
+═══════════════════════════════════════ */
+.billing-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.inv-card{background:linear-gradient(150deg,var(--nv3) 0%,var(--nv2) 100%);border-radius:var(--rx);padding:30px;box-shadow:var(--sl);border:1px solid rgba(255,255,255,0.07);position:relative;overflow:hidden;}
+.inv-card::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;background:radial-gradient(circle,rgba(242,101,34,0.13) 0%,transparent 65%);pointer-events:none;}
+.inv-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(242,101,34,0.12);border:1px solid var(--or-b);border-radius:100px;padding:5px 12px;margin-bottom:16px;}
+.inv-badge span{font-size:11.5px;font-weight:700;color:var(--or);}
+.inv-header{font-size:13px;font-weight:700;color:rgba(255,255,255,0.55);margin-bottom:12px;}
+.inv-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.07);font-size:13px;}
+.inv-row:last-of-type{border-bottom:none;}
+.inv-lbl{color:rgba(255,255,255,0.50);}
+.inv-val{color:rgba(255,255,255,0.82);font-weight:600;}
+.inv-total{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;margin-top:11px;background:rgba(242,101,34,0.11);border:1px solid var(--or-b);border-radius:9px;}
+.inv-tl{font-size:14px;font-weight:700;color:var(--wh);}
+.inv-tv{font-family:var(--fh);font-size:19px;font-weight:800;color:var(--or);}
+.inv-foot{display:flex;align-items:center;gap:6px;margin-top:11px;}
+.inv-foot span{font-size:11.5px;color:rgba(255,255,255,0.32);}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.feat-i{padding:18px;background:var(--f1);border-radius:var(--r);border:1px solid var(--bd);display:flex;gap:14px;transition:border-color .18s;}
+.feat-i:hover{border-color:var(--or-b);}
+.feat-dot{width:36px;height:36px;border-radius:9px;background:var(--or-dim);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.feat-title{font-family:var(--fh);font-size:14px;font-weight:700;color:var(--nv3);margin-bottom:4px;}
+.feat-desc{font-size:13px;color:var(--t2);line-height:1.60;}
+
+/* ═══════════════════════════════════════
+   WHY / FEATURES
+═══════════════════════════════════════ */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.feat4-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* ═══════════════════════════════════════
+   PLATFORM TABS
+═══════════════════════════════════════ */
+.tab-bar{display:flex;gap:6px;justify-content:center;margin-bottom:32px;}
+.tab-btn{background:none;border:1.5px solid var(--bd2);border-radius:9px;padding:8px 18px;font-size:13px;font-weight:600;cursor:pointer;color:var(--t2);transition:all .16s;}
+.tab-btn.on{background:var(--or);border-color:var(--or);color:var(--wh);}
+.tab-btn:hover:not(.on){border-color:var(--nv3);color:var(--nv3);}
+.tab-panel{display:none;}
+.tab-panel.on{display:block;}
+
+/* Analytics mock */
+.analytics-mock{background:var(--f1);border-radius:var(--rx);overflow:hidden;border:1px solid var(--bd);box-shadow:var(--sl);}
+.am-chrome{background:var(--wh);border-bottom:1px solid var(--bd);padding:11px 20px;display:flex;align-items:center;gap:8px;}
+.am-url{flex:1;background:var(--f2);border-radius:5px;padding:4px 10px;font-size:11px;color:var(--t3);}
+.am-body{padding:20px;}
+.am-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;}
+.am-s{background:var(--wh);border:1px solid var(--bd);border-radius:var(--r);padding:14px;}
+.am-s-l{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--t3);margin-bottom:6px;}
+.am-s-n{font-family:var(--fh);font-size:22px;font-weight:800;color:var(--nv3);}
+.am-s-n.or{color:var(--or);}
+.am-s-d{font-size:11.5px;margin-top:4px;}
+.am-chart{background:var(--wh);border:1px solid var(--bd);border-radius:var(--r);padding:16px;}
+.am-chart-title{font-family:var(--fh);font-size:13.5px;font-weight:700;color:var(--nv3);margin-bottom:14px;}
+.bars{display:flex;align-items:flex-end;gap:14px;height:100px;}
+.bar-wrap{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;}
+.bar{width:100%;border-radius:4px 4px 0 0;}
+.bar-lbl{font-size:10.5px;color:var(--t3);}
+
+/* Invoice mock */
+.inv-mock{background:var(--nv3);border-radius:var(--rx);overflow:hidden;box-shadow:var(--sl);padding:28px;}
+
+/* Tracking mock */
+.track-mock{background:var(--nv3);border-radius:var(--rx);overflow:hidden;box-shadow:var(--sl);}
+.tm-chrome{background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.08);padding:10px 16px;display:flex;align-items:center;gap:8px;}
+.tm-url{flex:1;background:rgba(255,255,255,0.07);border-radius:5px;padding:4px 10px;font-size:11px;color:rgba(255,255,255,0.28);}
+.tm-body{display:grid;grid-template-columns:240px 1fr;min-height:380px;}
+.tm-sidebar{border-right:1px solid rgba(255,255,255,0.07);padding:16px 0;}
+.tm-sl-lbl{padding:0 16px 12px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.26);}
+.tm-row{padding:9px 16px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,0.04);}
+.tm-row.on{background:rgba(242,101,34,0.10);border-right:2px solid var(--or);}
+.tm-row-id{font-family:var(--fh);font-size:12.5px;font-weight:700;color:var(--wh);}
+.tm-row.off .tm-row-id{color:rgba(255,255,255,0.48);}
+.tm-row-rt{font-size:11px;color:rgba(255,255,255,0.34);margin-top:2px;}
+.tm-sbadge{display:inline-flex;align-items:center;gap:3px;border-radius:100px;padding:2px 8px;margin-top:5px;}
+.tm-sbadge.or{background:rgba(242,101,34,0.15);}.tm-sbadge.or span{font-size:10px;font-weight:700;color:var(--or);}
+.tm-sbadge.gr{background:rgba(52,211,153,0.10);}.tm-sbadge.gr span{font-size:10px;font-weight:700;color:#34D399;}
+.tm-sbadge.yw{background:rgba(251,191,36,0.10);}.tm-sbadge.yw span{font-size:10px;font-weight:700;color:#FBBF24;}
+.tm-main{padding:20px;}
+.tm-prog{background:rgba(255,255,255,0.07);border-radius:100px;height:5px;overflow:hidden;margin:12px 0 4px;}
+.tm-prog-fill{background:var(--or);height:100%;border-radius:100px;}
+.tl-item{display:flex;gap:14px;padding-bottom:18px;position:relative;}
+.tl-item:not(:last-child)::before{content:'';position:absolute;left:10px;top:24px;bottom:0;width:1.5px;background:rgba(255,255,255,0.08);}
+.tl-dot{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;position:relative;z-index:1;}
+.tl-dot.dn{background:var(--or);color:var(--wh);}
+.tl-dot.ac{background:var(--nv2);color:var(--wh);box-shadow:0 0 0 3px var(--or-g);}
+.tl-dot.pd{background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.12);}
+.tl-ev{font-size:13.5px;font-weight:600;color:var(--wh);margin-bottom:2px;}
+.tl-ev.pd{color:rgba(255,255,255,0.36);}
+.tl-dt{font-size:11.5px;color:rgba(255,255,255,0.36);}
+.tl-dt.or{color:var(--or);}
+.tl-time{font-size:11px;color:rgba(255,255,255,0.26);margin-left:auto;flex-shrink:0;padding-top:2px;}
+
+/* ═══════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════ */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.testi-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:var(--rl);padding:24px;transition:all .22s;}
+.testi-card:hover{background:rgba(255,255,255,0.07);transform:translateY(-2px);}
+.testi-stars{color:var(--or);font-size:12px;letter-spacing:2px;margin-bottom:12px;}
+.testi-text{font-size:14px;color:rgba(255,255,255,0.64);line-height:1.72;margin-bottom:16px;font-style:italic;}
+.testi-name{font-size:13px;font-weight:600;color:rgba(255,255,255,0.48);}
+.testi-role{font-size:11.5px;color:rgba(255,255,255,0.28);margin-top:2px;}
+
+/* ═══════════════════════════════════════
+   CTA BANNER
+═══════════════════════════════════════ */
+.cta-banner{background:linear-gradient(130deg,var(--or) 0%,#B83D0D 100%);border-radius:var(--rx);padding:52px 56px;display:flex;align-items:center;justify-content:space-between;gap:36px;position:relative;overflow:hidden;}
+.cta-banner::after{content:'';position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,0.05);pointer-events:none;}
+.cta-h{font-family:var(--fh);font-size:27px;font-weight:800;color:var(--wh);letter-spacing:-0.6px;margin-bottom:5px;}
+.cta-p{font-size:15px;color:rgba(255,255,255,0.70);}
+
+/* ═══════════════════════════════════════
+   BORDERLESS
+═══════════════════════════════════════ */
+.bl-section{background:var(--nv3);padding:76px 32px;position:relative;overflow:hidden;}
+.bl-radial{position:absolute;top:-80px;right:-80px;width:480px;height:480px;background:radial-gradient(circle,rgba(242,101,34,0.09) 0%,transparent 65%);pointer-events:none;}
+.bl-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1;}
+.bl-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(242,101,34,0.12);border:1px solid rgba(242,101,34,0.24);border-radius:100px;padding:5px 14px;margin-bottom:18px;}
+.bl-badge span{font-size:12px;font-weight:700;color:var(--or);}
+.bl-chapters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px;}
+.bl-ch{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.11);border-radius:100px;padding:5px 13px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.65);}
+.bl-feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.bl-feat{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:var(--rl);padding:20px;}
+.bl-feat-ico{font-size:20px;margin-bottom:8px;}
+.bl-feat-title{font-family:var(--fh);font-size:13.5px;font-weight:700;color:rgba(255,255,255,0.82);margin-bottom:4px;}
+.bl-feat-desc{font-size:12.5px;color:rgba(255,255,255,0.38);line-height:1.62;}
+
+/* ═══════════════════════════════════════
+   RESOURCES
+═══════════════════════════════════════ */
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.res-card{background:var(--wh);border:1px solid var(--bd);border-radius:var(--rl);overflow:hidden;cursor:pointer;transition:box-shadow .2s;}
+.res-card:hover{box-shadow:var(--sm);}
+.res-top{height:6px;}
+.res-body{padding:20px;}
+.res-tag{display:inline-block;background:var(--or-dim);border:1px solid var(--or-b);border-radius:100px;padding:3px 11px;font-size:11px;font-weight:700;color:var(--or);margin-bottom:11px;}
+.res-tag.nv{background:var(--f2);border-color:var(--bd);color:var(--t2);}
+.res-title{font-family:var(--fh);font-size:15px;font-weight:700;color:var(--nv3);line-height:1.35;margin-bottom:8px;}
+.res-desc{font-size:13px;color:var(--t2);line-height:1.62;margin-bottom:13px;}
+.res-meta{font-size:11.5px;color:var(--t3);}
+
+/* ═══════════════════════════════════════
+   SERVICE PAGE HERO
+═══════════════════════════════════════ */
+.svc-hero{background:var(--nv3);padding:76px 32px 60px;position:relative;overflow:hidden;}
+.sh-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(242,101,34,0.08) 1px,transparent 1px);background-size:34px 34px;pointer-events:none;}
+.sh-radial{position:absolute;top:-70px;right:-70px;width:440px;height:440px;background:radial-gradient(circle,rgba(242,101,34,0.09) 0%,transparent 65%);pointer-events:none;}
+.sh-inner{max-width:1160px;margin:0 auto;position:relative;z-index:1;}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,0.34);margin-bottom:20px;cursor:pointer;}
+.breadcrumb span:last-child{color:var(--or);}
+.breadcrumb-sep{color:rgba(255,255,255,0.20);}
+.svc-hero h1{font-family:var(--fh);font-size:clamp(28px,3.5vw,46px);font-weight:800;line-height:1.07;letter-spacing:-1.5px;color:var(--wh);max-width:600px;margin-bottom:16px;}
+.svc-hero p{font-size:16px;color:rgba(255,255,255,0.56);max-width:520px;line-height:1.70;margin-bottom:28px;}
+.svc-btns{display:flex;gap:10px;}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative;gap:0;}
+.steps::before{content:'';position:absolute;top:21px;left:12.5%;right:12.5%;height:1.5px;background:linear-gradient(90deg,var(--or),rgba(242,101,34,0.15));z-index:0;}
+.step{text-align:center;padding:0 12px;position:relative;z-index:1;}
+.step-num{width:44px;height:44px;border-radius:50%;background:var(--or);color:var(--wh);font-family:var(--fh);font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:var(--so);}
+.step-title{font-family:var(--fh);font-size:14px;font-weight:700;color:var(--nv3);margin-bottom:6px;}
+.step-desc{font-size:13px;color:var(--t2);line-height:1.62;}
+
+/* FAQ */
+.faq{border-top:1px solid var(--bd);}
+.faq-item{border-bottom:1px solid var(--bd);cursor:pointer;}
+.faq-q{padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--fh);font-size:15px;font-weight:700;color:var(--nv3);}
+.faq-ico{color:var(--or);font-size:18px;flex-shrink:0;transition:transform .2s;line-height:1;}
+.faq-a{font-size:14px;color:var(--t2);line-height:1.70;padding-bottom:14px;display:none;}
+.faq-item.open .faq-a{display:block;}
+.faq-item.open .faq-ico{transform:rotate(45deg);}
+
+/* TABLE */
+.comp-table{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sm);}
+.comp-table th{padding:13px 16px;text-align:left;font-family:var(--fh);font-size:13.5px;font-weight:700;}
+.comp-table th:first-child{background:var(--f2);color:var(--t2);}
+.comp-table th:nth-child(2){background:var(--f1);color:var(--t2);}
+.comp-table th:last-child{background:var(--nv3);color:var(--wh);}
+.comp-table td{padding:12px 16px;font-size:13.5px;border-top:1px solid var(--bd);}
+.comp-table tr:nth-child(even) td{background:rgba(238,240,245,0.5);}
+.comp-table td:first-child{font-weight:600;color:var(--t1);}
+.comp-table td:last-child{font-weight:600;color:var(--nv3);}
+.yes{color:#059669;}.no{color:#DC2626;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:52px;align-items:start;}
+.cf-card{background:var(--wh);border:1px solid var(--bd2);border-radius:var(--rx);padding:32px;box-shadow:var(--sl);}
+.cf-title{font-family:var(--fh);font-size:19px;font-weight:800;color:var(--nv3);margin-bottom:3px;}
+.cf-sub{font-size:13px;color:var(--t3);margin-bottom:22px;}
+.fg{margin-bottom:12px;}
+.fg label{font-size:12px;font-weight:600;color:var(--t2);display:block;margin-bottom:4px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px 13px;border:1.5px solid var(--bd);border-radius:8px;font-size:13.5px;color:var(--t1);background:var(--f1);transition:all .16s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--or);background:var(--wh);box-shadow:0 0 0 3px var(--or-g);}
+.fg textarea{resize:vertical;min-height:80px;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.btn-cf{width:100%;padding:13px;background:var(--or);color:var(--wh);border:none;border-radius:9px;font-family:var(--fh);font-size:14.5px;font-weight:700;cursor:pointer;margin-top:4px;transition:all .2s;}
+.btn-cf:hover{background:var(--or-h);box-shadow:var(--so);}
+.office-card{background:var(--wh);border:1px solid var(--bd);border-radius:var(--rl);padding:22px;margin-bottom:12px;transition:all .2s;}
+.office-card:hover{border-color:var(--or-b);box-shadow:var(--sx);}
+.office-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.office-flag{font-size:22px;}
+.office-name{font-family:var(--fh);font-size:14.5px;font-weight:700;color:var(--nv3);}
+.office-region{font-size:12px;color:var(--t3);}
+.office-detail{font-size:13px;color:var(--t2);display:flex;gap:8px;margin-bottom:6px;line-height:1.60;}
+.od-ico{color:var(--or);flex-shrink:0;width:14px;}
+
+/* TRACK PAGE */
+.track-hero{background:var(--nv3);padding:76px 32px;min-height:300px;display:flex;align-items:center;position:relative;overflow:hidden;}
+.track-inner{max-width:700px;margin:0 auto;width:100%;text-align:center;position:relative;z-index:1;}
+.track-inner h1{font-family:var(--fh);font-size:clamp(28px,4vw,44px);font-weight:800;color:var(--wh);letter-spacing:-1.5px;margin-bottom:9px;}
+.track-inner p{font-size:15px;color:rgba(255,255,255,0.46);margin-bottom:26px;}
+.track-field{display:flex;gap:8px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.13);border-radius:12px;padding:6px;}
+.track-inp{flex:1;background:none;border:none;font-size:14px;color:var(--wh);padding:9px 12px;}
+.track-inp::placeholder{color:rgba(255,255,255,0.28);}
+.btn-tr{background:var(--or);color:var(--wh);border:none;padding:11px 22px;border-radius:8px;font-family:var(--fh);font-size:14px;font-weight:700;cursor:pointer;transition:all .18s;white-space:nowrap;}
+.btn-tr:hover{background:var(--or-h);}
+.track-result{max-width:1160px;margin:0 auto;padding:36px 32px;display:none;}
+.track-result.show{display:block;}
+.tr-card{background:var(--wh);border:1px solid var(--bd);border-radius:var(--rx);overflow:hidden;box-shadow:var(--sl);}
+.tr-head{background:var(--nv3);padding:20px 28px;display:flex;justify-content:space-between;align-items:center;}
+.tr-id{font-family:var(--fh);font-size:18px;font-weight:800;color:var(--wh);}
+.tr-badge{background:var(--or);color:var(--wh);font-size:11px;font-weight:800;padding:4px 13px;border-radius:100px;letter-spacing:0.4px;}
+.tr-meta{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 28px;gap:16px;border-bottom:1px solid var(--bd);}
+.tm-l{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--t3);margin-bottom:3px;}
+.tm-v{font-size:14px;font-weight:600;color:var(--nv3);}
+.tr-timeline{padding:28px;}
+.tr-timeline h3{font-family:var(--fh);font-size:16px;font-weight:700;color:var(--nv3);margin-bottom:20px;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-dark{background:linear-gradient(145deg,var(--nv3) 0%,var(--nv2) 100%);border-radius:var(--rx);padding:28px;border:1px solid rgba(255,255,255,0.07);}
+.about-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.af{display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(255,255,255,0.05);border-radius:var(--r);border:1px solid rgba(255,255,255,0.07);}
+.af-ico{width:38px;height:38px;border-radius:9px;background:var(--or-dim);border:1px solid var(--or-b);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.af-val{font-family:var(--fh);font-size:17px;font-weight:800;color:var(--or);}
+.af-lab{font-size:11.5px;color:rgba(255,255,255,0.36);margin-top:2px;}
+.cert-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;}
+.cert-pill{font-size:12px;font-weight:700;color:var(--or);background:rgba(242,101,34,0.10);border:1px solid rgba(242,101,34,0.22);border-radius:100px;padding:4px 13px;}
+
+/* FOOTER */
+footer{background:var(--blk);padding:56px 32px 32px;border-top:1px solid rgba(255,255,255,0.05);}
+.footer-inner{max-width:1160px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.footer-logo{display:flex;align-items:center;gap:7px;margin-bottom:11px;}
+.footer-logo-ico{width:26px;height:26px;border-radius:6px;background:var(--or);display:flex;align-items:center;justify-content:center;}
+.footer-logo-text{font-family:var(--fh);font-size:17px;font-weight:800;color:var(--wh);}
+.footer-p{font-size:13px;color:rgba(255,255,255,0.34);line-height:1.70;margin-bottom:14px;}
+.fbadges{display:flex;flex-wrap:wrap;gap:5px;}
+.fbadge{font-size:10.5px;font-weight:700;color:rgba(255,255,255,0.44);background:rgba(255,255,255,0.07);border-radius:5px;padding:3px 9px;}
+.fcol h4{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.1px;color:rgba(255,255,255,0.30);margin-bottom:13px;}
+.fcol a{display:block;font-size:13px;color:rgba(255,255,255,0.40);text-decoration:none;margin-bottom:8px;cursor:pointer;transition:color .15s;}
+.fcol a:hover{color:var(--or);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.07);padding-top:20px;display:flex;justify-content:space-between;align-items:center;}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,0.22);}
+
+/* INDUSTRIES */
+.industry-pills{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero-grid,.eco-inner,.billing-grid,.why-grid,.contact-grid,.about-grid,.bl-grid{grid-template-columns:1fr;}
+  .svc-grid{grid-template-columns:1fr 1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .tr-meta{grid-template-columns:1fr 1fr;}
+  .stats-strip{grid-template-columns:1fr 1fr;}
+  .tm-body{grid-template-columns:1fr;}
+  .tm-sidebar{display:none;}
+}
+@media(max-width:640px){
+  .svc-grid,.feat4-grid,.testi-grid,.steps,.res-grid,.am-stats{grid-template-columns:1fr;}
+  .steps::before{display:none;}
+  .n-links{display:none;}
+  .cta-banner{flex-direction:column;padding:36px 28px;}
+  .hero-stats{flex-wrap:wrap;gap:20px;}
+  .fg-row{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════ NAV ════ -->
+<nav id="main-nav">
+  <div class="n-logo" onclick="go('home')">
+    <div class="n-logo-mark"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 7.5L7.5 2L13 7.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 2V13" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    <span class="n-logo-text">Xhipment</span>
+  </div>
+  <div class="n-links">
+    <!-- Services mega -->
+    <div class="n-item">
+      <span>Services <span class="caret">▾</span></span>
+      <div class="n-mega">
+        <div class="n-mega-inner">
+          <span class="mg-label">Freight Modes</span>
+          <div class="mg-grid">
+            <div class="mg-item" onclick="go('ocean')"><div class="mg-icon">🚢</div><div><div class="mg-name">Ocean Freight</div><div class="mg-sub">FCL &amp; LCL · 30+ carriers</div></div></div>
+            <div class="mg-item" onclick="go('air')"><div class="mg-icon">✈️</div><div><div class="mg-name">Air Freight</div><div class="mg-sub">1–5 day international delivery</div></div></div>
+            <div class="mg-item" onclick="go('contact')"><div class="mg-icon">🚚</div><div><div class="mg-name">Ground Transport</div><div class="mg-sub">Drayage, FTL &amp; last-mile</div></div></div>
+            <div class="mg-item" onclick="go('contact')"><div class="mg-icon">🔀</div><div><div class="mg-name">Multimodal</div><div class="mg-sub">Rail-road-sea combinations</div></div></div>
+          </div>
+          <hr class="mg-sep">
+          <span class="mg-label">Specialised</span>
+          <div class="mg-grid">
+            <div class="mg-item" onclick="go('customs')"><div class="mg-icon">📋</div><div><div class="mg-name">Customs Brokerage</div><div class="mg-sub">USA · India · UAE · Europe</div></div></div>
+            <div class="mg-item" onclick="go('contact')"><div class="mg-icon">📦</div><div><div class="mg-name">Amazon FBA</div><div class="mg-sub">Factory to fulfilment centre</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Why dropdown -->
+    <div class="n-item">
+      <span>Why Xhipment <span class="caret">▾</span></span>
+      <div class="n-drop">
+        <div class="n-drop-inner">
+          <div class="dd-item" onclick="go('why')"><div class="dd-icon">⚖️</div><div><div class="dd-name">Compare Us</div><div class="dd-sub">vs forwarders &amp; Flexport</div></div></div>
+          <div class="dd-item" onclick="go('about')"><div class="dd-icon">🏢</div><div><div class="dd-name">About Xhipment</div><div class="dd-sub">Our story, mission &amp; team</div></div></div>
+          <div class="dd-item" onclick="go('home')"><div class="dd-icon">💡</div><div><div class="dd-name">AI Transparent Billing</div><div class="dd-sub">No hidden fees, ever</div></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Resources dropdown -->
+    <div class="n-item">
+      <span>Resources <span class="caret">▾</span></span>
+      <div class="n-drop">
+        <div class="n-drop-inner">
+          <span class="dd-plain">📰 Trade Insights Blog</span>
+          <span class="dd-plain">📘 HS Code Finder</span>
+          <span class="dd-plain">🧮 CBM Calculator</span>
+          <span class="dd-plain">💱 Duty Refund Calculator</span>
+          <span class="dd-plain">📖 Freight Glossary</span>
+        </div>
+      </div>
+    </div>
+    <div class="n-item"><span onclick="go('about')">About</span></div>
+    <div class="n-item"><span onclick="go('track')">Track</span></div>
+    <div class="n-item"><span onclick="go('contact')">Contact</span></div>
+  </div>
+  <div class="n-right">
+    <button class="btn-ghost">Login</button>
+    <button class="btn-bl">🌐 Borderless</button>
+    <button class="btn-q" onclick="go('contact')">Get a Quote</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+  HOME
+══════════════════════════════════════ -->
+<div id="page-home" class="page active">
+<div class="pb">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-dots"></div>
+    <div class="hero-radial"></div>
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag"><div class="hero-tag-dot"></div><p>FMC &amp; IATA Licensed · ISO Certified</p></div>
+        <h1 class="hero-title">Global Trade,<br><em>Simplified.</em><br>All in One Platform.</h1>
+        <p class="hero-sub">From factory floor to warehouse door — Xhipment makes freight forwarding simpler, faster, and more reliable so you can focus on growing your business.</p>
+        <div class="hero-btns">
+          <button class="btn btn-or btn-lg" onclick="go('contact')">Get a Quote</button>
+          <button class="btn btn-out-wh btn-lg" onclick="go('why')">Why Xhipment</button>
+        </div>
+        <div class="hero-stats">
+          <div><span class="hs-n">2,100+</span><span class="hs-l">Customers worldwide</span></div>
+          <div><span class="hs-n">30+</span><span class="hs-l">Carrier partners</span></div>
+          <div><span class="hs-n">50+</span><span class="hs-l">Local agents</span></div>
+          <div><span class="hs-n">6</span><span class="hs-l">Global regions</span></div>
+        </div>
+      </div>
+      <!-- Quote card -->
+      <div class="qcard">
+        <div class="qc-title">Get a Quote</div>
+        <div class="qc-sub">Tell us about your shipment — we'll respond within 2 hours.</div>
+        <div class="mrow">
+          <button class="mbtn on" onclick="setMode(this)">🚢 Ocean</button>
+          <button class="mbtn" onclick="setMode(this)">✈️ Air</button>
+          <button class="mbtn" onclick="setMode(this)">🚚 Ground</button>
+        </div>
+        <div class="qrow">
+          <div class="qf"><label class="ql">Origin</label><input class="qi" placeholder="e.g. JNPT, Mumbai"></div>
+          <div class="qf"><label class="ql">Destination</label><input class="qi" placeholder="e.g. Los Angeles"></div>
+        </div>
+        <div class="qrow">
+          <div class="qf"><label class="ql">Container / Load</label><input class="qi" placeholder="20ft · 40ft · LCL"></div>
+          <div class="qf"><label class="ql">Ready Date</label><input class="qi" type="date"></div>
+        </div>
+        <button class="qbtn" onclick="go('contact')">Request Quote →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERT BAR -->
+  <div class="cert-bar">
+    <div class="ci"><div class="ci-ico">🛂</div><span class="ci-label">FMC Licensed</span></div>
+    <div class="ci-sep"></div>
+    <div class="ci"><div class="ci-ico">✈️</div><span class="ci-label">IATA Certified</span></div>
+    <div class="ci-sep"></div>
+    <div class="ci"><div class="ci-ico">🏆</div><span class="ci-label">ISO Certified</span></div>
+    <div class="ci-sep"></div>
+    <div class="ci"><div class="ci-ico">🚢</div><span class="ci-label">MTO Licensed</span></div>
+    <div class="ci-sep"></div>
+    <div class="ci"><div class="ci-ico">🇮🇳</div><span class="ci-label">FFFAI Member</span></div>
+    <div class="ci-sep"></div>
+    <div class="ci"><div class="ci-ico">🔒</div><span class="ci-label">US DOT Registered</span></div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <div class="t-item"><span>🇮🇳 India → 🇺🇸 USA</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>🇨🇳 China → 🇮🇳 India</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>🇮🇳 India → 🇨🇦 Canada</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>🇮🇳 India → 🇬🇧 UK</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>🇺🇸 USA → 🇮🇳 India</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>🇬🇧 UK → 🇮🇳 India</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>🇩🇪 Germany → 🇺🇸 USA</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>🇸🇬 Singapore → 🇮🇳 India</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>6+ Regions Covered: North America, LATAM, Asia, EMEA, UK, Oceania</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>🇮🇳 India → 🇺🇸 USA</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>🇨🇳 China → 🇮🇳 India</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>🇮🇳 India → 🇨🇦 Canada</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>🇮🇳 India → 🇬🇧 UK</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>🇺🇸 USA → 🇮🇳 India</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>🇬🇧 UK → 🇮🇳 India</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>🇩🇪 Germany → 🇺🇸 USA</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>🇸🇬 Singapore → 🇮🇳 India</span><div class="t-dot"></div></div>
+      <div class="t-item"><span>6+ Regions Covered: North America, LATAM, Asia, EMEA, UK, Oceania</span><div class="t-dot"></div></div>
+    </div>
+  </div>
+
+  <!-- CUSTOMERS & PROGRAMS -->
+  <div class="cust-section">
+    <div class="cust-inner">
+      <div class="cust-label">Trusted by 2,100+ businesses worldwide</div>
+      <div class="cust-logos">
+        <div class="cust-logo"><div class="cust-logo-inner"><div class="cust-logo-name" style="color:#1a1a1a;">Tata Steel</div><div class="cust-logo-cat">METALS</div></div></div>
+        <div class="cust-logo"><div class="cust-logo-inner"><div class="cust-logo-name" style="color:#C8102E;">Welspun</div><div class="cust-logo-cat">TEXTILES</div></div></div>
+        <div class="cust-logo"><div class="cust-logo-inner"><div class="cust-logo-name" style="color:#003087;">Apollo</div><div class="cust-logo-cat">PHARMA</div></div></div>
+        <div class="cust-logo"><div class="cust-logo-inner"><div class="cust-logo-name" style="color:#006738;">Godrej</div><div class="cust-logo-cat">CONSUMER</div></div></div>
+        <div class="cust-logo"><div class="cust-logo-inner"><div class="cust-logo-name" style="color:#C8622A;">Raymond</div><div class="cust-logo-cat">APPAREL</div></div></div>
+        <div class="cust-logo"><div class="cust-logo-inner"><div class="cust-logo-name" style="color:#C8102E;">Mahindra</div><div class="cust-logo-cat">AUTOMOTIVE</div></div></div>
+      </div>
+      <div class="prog-bar">
+        <div class="prog-label-group">
+          <div class="prog-title">Marketplace Programs</div>
+          <div class="prog-sub">Approved logistics provider under major e-commerce seller programs</div>
+        </div>
+        <div class="prog-badges">
+          <div class="prog-badge"><div class="pb-ico" style="background:#FF9900;">📦</div><div><div class="pb-name">Amazon SEND</div><div class="pb-sub">Seller Exported &amp; Network Delivered</div></div></div>
+          <div class="prog-badge"><div class="pb-ico" style="background:#0071CE;">🛒</div><div><div class="pb-name">Walmart Supplier</div><div class="pb-sub">Approved import logistics provider</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIGITAL ECOSYSTEM -->
+  <div class="eco-section">
+    <div class="eco-inner">
+      <!-- Dashboard mock LEFT -->
+      <div class="dash-mock">
+        <div class="dash-chrome">
+          <div class="dash-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <div class="dash-url">app.xhipment.com/dashboard</div>
+        </div>
+        <div class="dash-body">
+          <div class="dash-stats">
+            <div class="ds"><div class="ds-n">184</div><div class="ds-l">Shipments Q1</div><div class="ds-d ds-up">↑ 12%</div></div>
+            <div class="ds"><div class="ds-n ds-or">89%</div><div class="ds-l">On-Time</div><div class="ds-d ds-up">↑ 4pp</div></div>
+            <div class="ds"><div class="ds-n">$1.4M</div><div class="ds-l">Spend Q1</div><div class="ds-d ds-dn">↓ 6%</div></div>
+          </div>
+          <div class="dash-ships">
+            <div class="dsh dsh-a">
+              <div class="dsh-id">QID-20498</div>
+              <div class="dsh-rt">JNPT → Los Angeles · FCL</div>
+              <div class="dsh-badge tr"><div class="dsh-dot g"></div><span>In Transit</span></div>
+              <div class="prog-bar-thin"><div class="prog-fill" style="width:62%;background:var(--or);"></div></div>
+            </div>
+            <div class="dsh dsh-b">
+              <div class="dsh-id">QID-20512</div>
+              <div class="dsh-rt">Shanghai → Hamburg · LCL</div>
+              <div class="dsh-badge ch"><div class="dsh-dot y"></div><span>Customs Hold</span></div>
+              <div class="prog-bar-thin"><div class="prog-fill" style="width:81%;background:#FBBF24;"></div></div>
+            </div>
+          </div>
+          <div class="dash-live">
+            <div class="live-title">Live Activity</div>
+            <div class="live-row"><div class="live-dot g"></div><span class="live-txt">QID-20401 Delivered — Manchester Warehouse</span><span class="live-time">2m ago</span></div>
+            <div class="live-row"><div class="live-dot o"></div><span class="live-txt">Invoice QID-20498-INV AI-verified · No discrepancies</span><span class="live-time">14m ago</span></div>
+            <div class="live-row"><div class="live-dot g"></div><span class="live-txt">ISF Filing confirmed CBP · Ref #ISF-44982</span><span class="live-time">1h ago</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Copy RIGHT -->
+      <div>
+        <span class="ey">Digital Logistics Platform</span>
+        <h2 class="h2" style="margin-bottom:14px;">Your Digital Logistics Ecosystem for Growth</h2>
+        <p class="body-lg" style="margin-bottom:16px;">Seamlessly connect quotes, tracking, invoices, financing, and support — all in one connected system.</p>
+        <p class="body-lg" style="margin-bottom:32px;">No more email chains with your forwarder. No more calling shipping lines for updates. Everything lives in one place, updated in real time.</p>
+        <button class="btn btn-or btn-lg" onclick="go('contact')">Get Started</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="sec bg-wh">
+    <div class="sec-inner">
+      <div style="text-align:center;margin-bottom:40px;">
+        <span class="ey">Global Freight Solutions</span>
+        <h2 class="h2" style="margin-bottom:10px;">Everything you need to ship, globally</h2>
+        <p class="body-lg" style="max-width:500px;margin:0 auto;">From a single pallet to thousands of containers — one platform, every mode, full visibility.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc-card" onclick="go('ocean')"><div class="svc-ico">🚢</div><div class="svc-name">Ocean Freight</div><div class="svc-desc">FCL and LCL shipping with transparent pricing, real-time container tracking, and integrated customs from port to door.</div><div class="svc-link">Explore Ocean →</div></div>
+        <div class="svc-card" onclick="go('air')"><div class="svc-ico">✈️</div><div class="svc-name">Air Freight</div><div class="svc-desc">Fast, reliable air cargo with a global carrier network. 1–5 day international delivery with real-time tracking.</div><div class="svc-link">Explore Air →</div></div>
+        <div class="svc-card" onclick="go('customs')"><div class="svc-ico">📋</div><div class="svc-name">Customs Brokerage</div><div class="svc-desc">Digital customs clearance for USA, India, UAE, and Europe. HS classification, ISF filing, duty calculation.</div><div class="svc-link">Explore Customs →</div></div>
+        <div class="svc-card" onclick="go('contact')"><div class="svc-ico">🚚</div><div class="svc-name">Ground Transport</div><div class="svc-desc">Drayage, FTL, LTL and last-mile delivery from ports and airports to your warehouse or FBA centre.</div><div class="svc-link">Get a Quote →</div></div>
+        <div class="svc-card" onclick="go('contact')"><div class="svc-ico">📦</div><div class="svc-name">Amazon FBA</div><div class="svc-desc">Factory to FBA fulfilment centre — freight, customs, labelling, and delivery in one managed service.</div><div class="svc-link">Get a Quote →</div></div>
+        <div class="svc-card" onclick="go('contact')"><div class="svc-ico">🔀</div><div class="svc-name">Multimodal</div><div class="svc-desc">Rail-road-sea combinations with integrated warehousing. Cost-optimised routing for long-haul lanes.</div><div class="svc-link">Get a Quote →</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat-b"><span class="stat-n">2,100+</span><span class="stat-l">Global customers</span></div>
+    <div class="stat-b"><span class="stat-n">6</span><span class="stat-l">Regions covered</span></div>
+    <div class="stat-b"><span class="stat-n">50+</span><span class="stat-l">Local agents</span></div>
+    <div class="stat-b"><span class="stat-n">30+</span><span class="stat-l">Carrier partners</span></div>
+  </div>
+
+  <!-- AI BILLING -->
+  <div class="sec bg-wh">
+    <div class="sec-inner">
+      <div class="billing-grid">
+        <div class="inv-card">
+          <div class="inv-badge"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#F26522" stroke-width="1.3"/><path d="M5 8l2 2 4-4" stroke="#F26522" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI-Verified · Zero Hidden Charges</span></div>
+          <div class="inv-header">Sample Freight Invoice · QID-20498</div>
+          <div class="inv-row"><span class="inv-lbl">Ocean Freight (40HC · JNPT→LA)</span><span class="inv-val">$2,240</span></div>
+          <div class="inv-row"><span class="inv-lbl">Origin THC</span><span class="inv-val">$180</span></div>
+          <div class="inv-row"><span class="inv-lbl">Destination THC</span><span class="inv-val">$290</span></div>
+          <div class="inv-row"><span class="inv-lbl">Bill of Lading Fee</span><span class="inv-val">$60</span></div>
+          <div class="inv-row"><span class="inv-lbl">Customs Entry (US CBP)</span><span class="inv-val">$120</span></div>
+          <div class="inv-row"><span class="inv-lbl">ISF Filing</span><span class="inv-val">$45</span></div>
+          <div class="inv-row"><span class="inv-lbl">Cargo Insurance</span><span class="inv-val">$68</span></div>
+          <div class="inv-total"><span class="inv-tl">Total All-In Cost</span><span class="inv-tv">$3,003</span></div>
+          <div class="inv-foot"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#F26522" stroke-width="1.3"/><path d="M5 8l2 2 4-4" stroke="#F26522" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI cross-checked against 30+ carrier rate sheets</span></div>
+        </div>
+        <div>
+          <span class="ey">AI-Enabled Transparent Billing</span>
+          <h2 class="h2" style="margin-bottom:14px;">Every charge, explained.<br>No hidden fees. Ever.</h2>
+          <p class="body-lg" style="margin-bottom:18px;">Freight invoices are traditionally the most opaque documents in logistics — buried in unexplained surcharges. Xhipment uses AI to cross-check every invoice against carrier rate cards and your original quotation.</p>
+          <p class="body-lg" style="margin-bottom:28px;">Every line item is named, explained, and locked in at booking. What you see in your quote is what you pay.</p>
+          <div class="feat-grid" style="margin-bottom:28px;">
+            <div class="feat-i"><div class="feat-dot">🔍</div><div><div class="feat-title">AI Invoice Audit</div><div class="feat-desc">Every invoice checked against rate sheets before billing.</div></div></div>
+            <div class="feat-i"><div class="feat-dot">📌</div><div><div class="feat-title">Locked-In Quoting</div><div class="feat-desc">What you see in your quote is what you pay. Always.</div></div></div>
+            <div class="feat-i"><div class="feat-dot">📊</div><div><div class="feat-title">Itemised Breakdown</div><div class="feat-desc">Every component named and defined in plain English.</div></div></div>
+            <div class="feat-i"><div class="feat-dot">⚡</div><div><div class="feat-title">Dispute Resolution</div><div class="feat-desc">Carrier billing disputes resolved within 48 hours.</div></div></div>
+          </div>
+          <button class="btn btn-or btn-lg" onclick="go('contact')">Get a Transparent Quote →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY TEASER -->
+  <div class="sec bg-f1">
+    <div class="sec-inner">
+      <div class="why-grid">
+        <div>
+          <span class="ey">Why Xhipment</span>
+          <h2 class="h2" style="margin-bottom:14px;">Freight forwarding,<br>finally digital</h2>
+          <p class="body-lg" style="margin-bottom:28px;">Traditional forwarders rely on email chains and manual paperwork. Xhipment delivers the speed and transparency of technology with the compliance expertise of a licensed freight professional.</p>
+          <button class="btn btn-nv btn-lg" onclick="go('why')">Compare Xhipment →</button>
+        </div>
+        <div class="feat4-grid">
+          <div class="feat-i"><div class="feat-dot">⚡</div><div><div class="feat-title">Rapid Quoting</div><div class="feat-desc">Detailed quote within 2 business hours.</div></div></div>
+          <div class="feat-i"><div class="feat-dot">📍</div><div><div class="feat-title">Live Tracking</div><div class="feat-desc">Real-time visibility across every carrier and milestone.</div></div></div>
+          <div class="feat-i"><div class="feat-dot">📄</div><div><div class="feat-title">Digital Docs</div><div class="feat-desc">Automated B/Ls, AWBs, and customs forms.</div></div></div>
+          <div class="feat-i"><div class="feat-dot">💰</div><div><div class="feat-title">Trade Finance</div><div class="feat-desc">Flexible freight payment terms. Ship now, pay later.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLATFORM TABS -->
+  <div class="sec bg-wh">
+    <div class="sec-inner">
+      <div style="text-align:center;margin-bottom:36px;">
+        <span class="ey">The Xhipment Platform</span>
+        <h2 class="h2" style="margin-bottom:10px;">Full visibility. Instant answers.</h2>
+        <p class="body-lg" style="max-width:480px;margin:0 auto;">From live tracking to AI-powered analytics — everything your ops team needs in one dashboard.</p>
+      </div>
+      <div class="tab-bar">
+        <button class="tab-btn on" onclick="showTab('tracking')">📍 Live Tracking</button>
+        <button class="tab-btn" onclick="showTab('analytics')">📊 Analytics</button>
+        <button class="tab-btn" onclick="showTab('billing')">🧾 AI Billing</button>
+      </div>
+
+      <!-- TRACKING TAB -->
+      <div id="tab-tracking" class="tab-panel on">
+        <div class="track-mock">
+          <div class="tm-chrome">
+            <div class="dash-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+            <div class="tm-url">app.xhipment.com/bookings/QID-20498</div>
+          </div>
+          <div class="tm-body">
+            <div class="tm-sidebar">
+              <div class="tm-sl-lbl">My Shipments</div>
+              <div class="tm-row on">
+                <div class="tm-row-id">QID-20498</div>
+                <div class="tm-row-rt">JNPT → Los Angeles · FCL</div>
+                <div class="tm-sbadge or"><span>In Transit</span></div>
+              </div>
+              <div class="tm-row off">
+                <div class="tm-row-id">QID-20401</div>
+                <div class="tm-row-rt">Delhi → Manchester · Air</div>
+                <div class="tm-sbadge gr"><span>Delivered</span></div>
+              </div>
+              <div class="tm-row off">
+                <div class="tm-row-id">QID-20512</div>
+                <div class="tm-row-rt">Shanghai → Hamburg · LCL</div>
+                <div class="tm-sbadge yw"><span>Customs Hold</span></div>
+              </div>
+            </div>
+            <div class="tm-main">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;">
+                <div>
+                  <div style="font-family:var(--fh);font-size:17px;font-weight:800;color:var(--wh);">QID-20498 — 40HC FCL</div>
+                  <div style="font-size:12.5px;color:rgba(255,255,255,0.40);margin-top:3px;">JNPT, India → Port of Los Angeles, USA · MSC Elsa</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:10px;color:rgba(255,255,255,0.28);text-transform:uppercase;letter-spacing:0.8px;">ETA</div>
+                  <div style="font-family:var(--fh);font-size:15px;font-weight:800;color:var(--or);">Jun 14, 2026</div>
+                </div>
+              </div>
+              <div class="tm-prog"><div class="tm-prog-fill" style="width:62%;"></div></div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.30);margin-bottom:16px;">62% complete</div>
+              <div class="tl-item"><div class="tl-dot dn">✓</div><div style="flex:1;"><div class="tl-ev">Cargo Received at Origin CFS</div><div class="tl-dt">May 18, 2026 · 09:42 IST</div></div><span class="tl-time">May 18</span></div>
+              <div class="tl-item"><div class="tl-dot dn">✓</div><div style="flex:1;"><div class="tl-ev">Vessel Departed JNPT</div><div class="tl-dt">MSC Elsa · Voyage 112E</div></div><span class="tl-time">May 22</span></div>
+              <div class="tl-item"><div class="tl-dot ac">→</div><div style="flex:1;"><div class="tl-ev">In Transit — Pacific Ocean</div><div class="tl-dt or">1,840 nm from LA · Speed 18.4 kn</div></div><span class="tl-time">Now</span></div>
+              <div class="tl-item"><div class="tl-dot pd"></div><div style="flex:1;"><div class="tl-ev pd">Vessel Arrives POLA</div><div class="tl-dt">Est. Jun 12, 2026</div></div><span class="tl-time">ETA Jun 12</span></div>
+              <div class="tl-item"><div class="tl-dot pd"></div><div style="flex:1;"><div class="tl-ev pd">Cleared &amp; Delivered</div><div class="tl-dt">Drayage to consignee warehouse</div></div><span class="tl-time">ETA Jun 14</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS TAB -->
+      <div id="tab-analytics" class="tab-panel">
+        <div class="analytics-mock">
+          <div class="am-chrome">
+            <div class="dash-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+            <div class="am-url">app.xhipment.com/analytics</div>
+          </div>
+          <div class="am-body">
+            <div style="font-family:var(--fh);font-size:15px;font-weight:800;color:var(--nv3);margin-bottom:16px;">Xhip B-Intelligence · Q1 2026 Overview</div>
+            <div class="am-stats">
+              <div class="am-s"><div class="am-s-l">Total Shipments</div><div class="am-s-n">184</div><div class="am-s-d" style="color:#059669;">↑ 12% vs Q4</div></div>
+              <div class="am-s"><div class="am-s-l">Avg Transit Time</div><div class="am-s-n">24d</div><div class="am-s-d" style="color:#DC2626;">↑ 2d vs Q4</div></div>
+              <div class="am-s"><div class="am-s-l">On-Time Delivery</div><div class="am-s-n or">89%</div><div class="am-s-d" style="color:#059669;">↑ 4pp vs Q4</div></div>
+              <div class="am-s"><div class="am-s-l">Freight Spend</div><div class="am-s-n">$1.4M</div><div class="am-s-d" style="color:#059669;">↓ 6% vs Q4</div></div>
+            </div>
+            <div class="am-chart">
+              <div class="am-chart-title">Monthly Shipment Volume</div>
+              <div class="bars">
+                <div class="bar-wrap"><div class="bar" style="height:62%;background:var(--or);opacity:0.65;"></div><div class="bar-lbl">Jan</div></div>
+                <div class="bar-wrap"><div class="bar" style="height:78%;background:var(--or);opacity:0.78;"></div><div class="bar-lbl">Feb</div></div>
+                <div class="bar-wrap"><div class="bar" style="height:100%;background:var(--or);"></div><div class="bar-lbl">Mar</div></div>
+                <div class="bar-wrap"><div class="bar" style="height:58%;background:var(--nv);opacity:0.30;border:1px dashed var(--bd);"></div><div class="bar-lbl">Apr</div></div>
+                <div class="bar-wrap"><div class="bar" style="height:44%;background:var(--nv);opacity:0.22;border:1px dashed var(--bd);"></div><div class="bar-lbl">May</div></div>
+                <div class="bar-wrap"><div class="bar" style="height:36%;background:var(--nv);opacity:0.18;border:1px dashed var(--bd);"></div><div class="bar-lbl">Jun</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BILLING TAB -->
+      <div id="tab-billing" class="tab-panel">
+        <div class="inv-mock">
+          <div style="max-width:520px;margin:0 auto;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+              <div style="width:34px;height:34px;border-radius:8px;background:var(--or);display:flex;align-items:center;justify-content:center;font-size:17px;">🤖</div>
+              <div><div style="font-family:var(--fh);font-size:14px;font-weight:700;color:var(--wh);">Xhip Intelligence</div><div style="font-size:11.5px;color:rgba(255,255,255,0.36);">AI-verified invoice audit</div></div>
+            </div>
+            <div style="background:rgba(242,101,34,0.08);border:1px solid var(--or-b);border-radius:var(--r);padding:14px;margin-bottom:14px;font-size:12.5px;color:rgba(255,255,255,0.65);line-height:1.65;">
+              ✓ Invoice compared against booking quotation and MSC rate card.<br>
+              ✓ All 7 line items match quoted amounts. No surcharges added.<br>
+              ✓ ISF filing confirmed with CBP. Ref #ISF-44982-2026.
+            </div>
+            <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:var(--r);overflow:hidden;">
+              <div style="padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.07);font-family:var(--fh);font-size:13px;font-weight:700;color:rgba(255,255,255,0.60);">Invoice #QID-20498-INV · May 22, 2026</div>
+              <div style="padding:12px 16px;">
+                <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px;"><span style="color:rgba(255,255,255,0.50);">Ocean Freight (40HC · JNPT→LA)</span><span style="color:rgba(255,255,255,0.82);font-weight:600;">$2,240</span></div>
+                <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px;"><span style="color:rgba(255,255,255,0.50);">Origin + Destination THC</span><span style="color:rgba(255,255,255,0.82);font-weight:600;">$470</span></div>
+                <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px;"><span style="color:rgba(255,255,255,0.50);">Customs Entry + ISF</span><span style="color:rgba(255,255,255,0.82);font-weight:600;">$165</span></div>
+                <div style="display:flex;justify-content:space-between;padding:12px 0 0;margin-top:8px;border-top:1px solid var(--or-b);font-family:var(--fh);font-size:15px;font-weight:800;"><span style="color:var(--wh);">Total (All-In)</span><span style="color:var(--or);">$3,003</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:28px;"><button class="btn btn-or btn-md" onclick="go('contact')">Request Platform Demo →</button></div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="sec bg-nv">
+    <div class="sec-inner">
+      <div style="text-align:center;margin-bottom:40px;"><span class="ey">Customer Stories</span><h2 class="h2 lt">Trusted by 2,100+ businesses</h2></div>
+      <div class="testi-grid">
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><div class="testi-text">"Switching to Xhipment was like upgrading from a landline to a smartphone. Every charge is explained — there are no surprise invoices."</div><div class="testi-name">Export Manager</div><div class="testi-role">Textile Manufacturer · Bengaluru</div></div>
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><div class="testi-text">"We ship from three Chinese suppliers every month. Xhipment consolidates all three, clears customs, and delivers to our warehouse. One platform, one invoice."</div><div class="testi-name">Import Manager</div><div class="testi-role">Electronics Distributor · Delhi</div></div>
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><div class="testi-text">"Our previous forwarder's invoices had 12 line items we couldn't explain. With Xhipment, everything is locked in at booking. Game changer."</div><div class="testi-name">COO</div><div class="testi-role">Engineering Goods Exporter · Pune</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INDUSTRIES -->
+  <div class="sec bg-wh">
+    <div class="sec-inner">
+      <div style="text-align:center;margin-bottom:32px;"><span class="ey">Industries Served</span><h2 class="h2">What we ship</h2></div>
+      <div class="industry-pills">
+        <span class="pill">Electronics &amp; ESDM</span><span class="pill">Textiles &amp; Apparel</span><span class="pill">Chemicals &amp; Fertilizers</span><span class="pill">Food &amp; Beverages</span><span class="pill">Retail &amp; E-commerce</span><span class="pill">Automobiles &amp; Parts</span><span class="pill">Consumer Durables</span><span class="pill">Agriculture &amp; Produce</span><span class="pill">Mining &amp; Minerals</span><span class="pill">Steel &amp; Metals</span><span class="pill">Machinery &amp; Equipment</span><span class="pill">Solar &amp; Renewables</span><span class="pill">Medical Devices</span><span class="pill">Toys &amp; Sports Goods</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BORDERLESS -->
+  <div class="bl-section">
+    <div class="bl-radial"></div>
+    <div class="bl-grid">
+      <div>
+        <div class="bl-badge"><span>🌐 Borderless by Xhipment</span></div>
+        <h2 class="h2 lt" style="margin-bottom:12px;">A global community for trade leaders</h2>
+        <p class="body-lg lt" style="margin-bottom:4px;">Borderless by Xhipment is a network for exporters and importers who see logistics as a competitive advantage.</p>
+        <p class="body-md lt" style="margin-top:10px;">Connect with verified trade leaders, exchange strategies, and shape the future of global commerce.</p>
+        <div class="bl-chapters">
+          <div class="bl-ch"><span>🇮🇳</span><span>India Chapter</span></div>
+          <div class="bl-ch"><span>🇬🇧</span><span>UK Chapter</span></div>
+          <div class="bl-ch"><span>🇺🇸</span><span>USA Chapter</span></div>
+        </div>
+        <button class="btn btn-or btn-md">Join the Borderless Community →</button>
+      </div>
+      <div class="bl-feats">
+        <div class="bl-feat"><div class="bl-feat-ico">💡</div><div class="bl-feat-title">Exchange Insights</div><div class="bl-feat-desc">Connect with trade leaders sharing proven strategies across lanes and verticals.</div></div>
+        <div class="bl-feat"><div class="bl-feat-ico">🤝</div><div class="bl-feat-title">Build Partnerships</div><div class="bl-feat-desc">Form lasting relationships with verified exporters and importers in your industry.</div></div>
+        <div class="bl-feat"><div class="bl-feat-ico">🗺️</div><div class="bl-feat-title">Unlock Opportunities</div><div class="bl-feat-desc">Discover new markets and advantages through peer intelligence.</div></div>
+        <div class="bl-feat"><div class="bl-feat-ico">🚀</div><div class="bl-feat-title">Shape the Future</div><div class="bl-feat-desc">Influence industry trends and drive innovation in global logistics.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESOURCES -->
+  <div class="sec bg-wh">
+    <div class="sec-inner">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px;">
+        <div><span class="ey">Resources &amp; Insights</span><h2 class="h2">Trade intelligence for importers &amp; exporters</h2></div>
+        <a style="font-size:13.5px;font-weight:600;color:var(--or);white-space:nowrap;cursor:pointer;">View all →</a>
+      </div>
+      <div class="res-grid">
+        <div class="res-card"><div class="res-top" style="background:var(--or);"></div><div class="res-body"><div class="res-tag">Ocean Freight</div><div class="res-title">FCL vs LCL: How to choose the right container mode</div><div class="res-desc">A practical decision framework used by experienced freight managers.</div><div class="res-meta">May 2026 · 6 min read</div></div></div>
+        <div class="res-card"><div class="res-top" style="background:var(--nv3);"></div><div class="res-body"><div class="res-tag nv">Customs</div><div class="res-title">ISF Filing 101: What US importers must know before cargo sails</div><div class="res-desc">Late or missing ISF carries $5,000–$10,000 in fines per violation.</div><div class="res-meta">Apr 2026 · 8 min read</div></div></div>
+        <div class="res-card"><div class="res-top" style="background:var(--t3);"></div><div class="res-body"><div class="res-tag nv">Amazon FBA</div><div class="res-title">How to ship factory to Amazon FBA without delays</div><div class="res-desc">FNSKU labelling, partnered carrier requirements, and customs compliance.</div><div class="res-meta">Mar 2026 · 7 min read</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="sec bg-f1">
+    <div class="sec-inner">
+      <div class="cta-banner">
+        <div><div class="cta-h">Ready to simplify your supply chain?</div><div class="cta-p">Get a quote or talk to a freight specialist today.</div></div>
+        <button class="btn btn-wh btn-lg" onclick="go('contact')">Talk to an Expert →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">
+            <div class="footer-logo-ico"><svg width="12" height="12" viewBox="0 0 15 15" fill="none"><path d="M2 7.5L7.5 2L13 7.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 2V13" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+            <span class="footer-logo-text">Xhipment</span>
+          </div>
+          <p class="footer-p">Digital freight forwarding for global trade. Ocean, air, ground, customs, and trade finance — all in one platform.</p>
+          <div class="fbadges"><span class="fbadge">FMC</span><span class="fbadge">IATA</span><span class="fbadge">MTO</span><span class="fbadge">ISO</span><span class="fbadge">FFFAI</span><span class="fbadge">US DOT</span></div>
+        </div>
+        <div class="fcol"><h4>Services</h4><a onclick="go('ocean')">Ocean Freight</a><a onclick="go('air')">Air Freight</a><a onclick="go('customs')">Customs Brokerage</a><a onclick="go('contact')">Ground Transport</a><a onclick="go('contact')">Amazon FBA</a><a onclick="go('contact')">Multimodal</a></div>
+        <div class="fcol"><h4>Company</h4><a onclick="go('about')">About Xhipment</a><a onclick="go('why')">Why Xhipment</a><a onclick="go('contact')">Contact Us</a><a onclick="go('track')">Track Shipment</a><a>Borderless Community</a></div>
+        <div class="fcol"><h4>Tools</h4><a onclick="go('track')">Shipment Tracker</a><a>HS Code Finder</a><a>Duty Refund Calculator</a><a>CBM Calculator</a><a>Glossary</a></div>
+        <div class="fcol"><h4>Legal</h4><a>Privacy Policy</a><a>Terms of Service</a><a>Quotation Terms</a></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 Xhipment. All rights reserved. · Bengaluru, India &amp; Lewes, Delaware, USA</p><div class="fbadges"><span class="fbadge">JC TRANS</span></div></div>
+    </div>
+  </footer>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  OCEAN
+══════════════════════════════════════ -->
+<div id="page-ocean" class="page"><div class="pb">
+  <div class="svc-hero"><div class="sh-dots"></div><div class="sh-radial"></div><div class="sh-inner">
+    <div class="breadcrumb" onclick="go('home')"><span>Home</span><span class="breadcrumb-sep">/</span><span>Services</span><span class="breadcrumb-sep">/</span><span>Ocean Freight</span></div>
+    <div class="pill" style="margin-bottom:16px;">🚢 FCL &amp; LCL · 30+ Carriers</div>
+    <h1>Smarter Shipping Across the Seas</h1>
+    <p>Reliable FCL and LCL options, transparent all-in pricing, and real-time container visibility — so your goods cross borders without surprises.</p>
+    <div class="svc-btns"><button class="btn btn-or btn-lg" onclick="go('contact')">Get a Quote</button><button class="btn btn-out-wh btn-lg" onclick="go('track')">Track a Shipment</button></div>
+  </div></div>
+  <div class="sec bg-wh"><div class="sec-inner">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:48px;">
+      <div style="background:var(--f1);border-radius:var(--rl);padding:28px;border:1px solid var(--bd);"><div style="font-size:28px;margin-bottom:12px;">📦</div><div class="h3" style="margin-bottom:9px;">FCL — Full Container Load</div><p class="body-md" style="margin-bottom:16px;">Book an entire container exclusively for your cargo. Best for volumes above 12–15 CBM. Faster transit, lower cost-per-unit.</p><div style="display:flex;flex-wrap:wrap;gap:6px;"><span class="pill">20ft / 40ft / 40HC</span><span class="pill">Reefer available</span><span class="pill">Faster transit</span></div></div>
+      <div style="background:var(--f1);border-radius:var(--rl);padding:28px;border:1px solid var(--bd);"><div style="font-size:28px;margin-bottom:12px;">🗂️</div><div class="h3" style="margin-bottom:9px;">LCL — Less than Container Load</div><p class="body-md" style="margin-bottom:16px;">Share container space with other shippers. Cost-effective for smaller volumes on regular sailings across all major trade lanes.</p><div style="display:flex;flex-wrap:wrap;gap:6px;"><span class="pill">Per CBM pricing</span><span class="pill">Weekly sailings</span><span class="pill">Door-to-door</span></div></div>
+    </div>
+    <div style="text-align:center;margin-bottom:36px;"><span class="ey">Process</span><h2 class="h2">How it works</h2></div>
+    <div class="steps"><div class="step"><div class="step-num">1</div><div class="step-title">Submit Quote</div><div class="step-desc">Route, container type, cargo — we respond in 2 hours.</div></div><div class="step"><div class="step-num">2</div><div class="step-title">Confirm &amp; Book</div><div class="step-desc">Review pricing and confirm — we handle the carrier.</div></div><div class="step"><div class="step-num">3</div><div class="step-title">Track Live</div><div class="step-desc">Real-time container tracking on one dashboard.</div></div><div class="step"><div class="step-num">4</div><div class="step-title">Clear &amp; Deliver</div><div class="step-desc">Integrated customs and last-mile to your door.</div></div></div>
+    <div style="margin-top:48px;"><div class="h3" style="margin-bottom:14px;">FAQs</div><div class="faq">
+      <div class="faq-item" onclick="faq(this)"><div class="faq-q">What is the difference between FCL and LCL?<span class="faq-ico">+</span></div><div class="faq-a">FCL means you book an entire container — ideal for volumes above ~15 CBM. LCL consolidates your goods with other shippers in a shared container, making it cost-effective for smaller volumes.</div></div>
+      <div class="faq-item" onclick="faq(this)"><div class="faq-q">Does Xhipment handle customs for ocean freight?<span class="faq-ico">+</span></div><div class="faq-a">Yes. Xhipment provides integrated customs brokerage alongside ocean freight — covering ISF filing, CBP entry (USA), Bill of Entry (India), HS classification, and duty calculation.</div></div>
+      <div class="faq-item" onclick="faq(this)"><div class="faq-q">Are there hidden fees?<span class="faq-ico">+</span></div><div class="faq-a">No. Our AI billing cross-checks every invoice against carrier rate cards and your original quotation before billing. All surcharges are disclosed upfront.</div></div>
+    </div></div>
+  </div></div>
+  <div class="sec bg-f1"><div class="sec-inner"><div class="cta-banner"><div><div class="cta-h">Ready to ship by ocean?</div><div class="cta-p">Transparent pricing, real-time tracking, integrated customs.</div></div><button class="btn btn-wh btn-lg" onclick="go('contact')">Get an Ocean Quote →</button></div></div></div>
+</div></div>
+
+<!-- ══════════════════════════════════════
+  AIR
+══════════════════════════════════════ -->
+<div id="page-air" class="page"><div class="pb">
+  <div class="svc-hero"><div class="sh-dots"></div><div class="sh-radial"></div><div class="sh-inner">
+    <div class="breadcrumb" onclick="go('home')"><span>Home</span><span class="breadcrumb-sep">/</span><span>Services</span><span class="breadcrumb-sep">/</span><span>Air Freight</span></div>
+    <div class="pill" style="margin-bottom:16px;">✈️ 1–5 Day International Delivery</div>
+    <h1>Fast, Reliable Shipping When Time Matters Most</h1>
+    <p>Real-time visibility, simplified compliance, and proactive updates from booking to delivery.</p>
+    <div class="svc-btns"><button class="btn btn-or btn-lg" onclick="go('contact')">Get an Air Quote</button><button class="btn btn-out-wh btn-lg" onclick="go('track')">Track a Shipment</button></div>
+  </div></div>
+  <div class="sec bg-wh"><div class="sec-inner">
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:start;">
+      <div>
+        <span class="ey">Air Freight</span><h2 class="h2" style="margin-bottom:14px;">Speed without the guesswork</h2>
+        <p class="body-lg" style="margin-bottom:24px;">Global carrier network, real-time AWB tracking, and automated documentation — every step managed on one platform.</p>
+        <div style="display:grid;gap:10px;">
+          <div class="feat-i"><div class="feat-dot">🌐</div><div><div class="feat-title">Global Carrier Network</div><div class="feat-desc">Multiple airlines and charter options across all major international routes.</div></div></div>
+          <div class="feat-i"><div class="feat-dot">📍</div><div><div class="feat-title">Real-Time Tracking</div><div class="feat-desc">Live updates from origin airport through customs and final delivery.</div></div></div>
+          <div class="feat-i"><div class="feat-dot">📄</div><div><div class="feat-title">Automated Documentation</div><div class="feat-desc">AWBs, customs forms, and compliance docs generated automatically.</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--f1);border-radius:var(--rl);padding:24px;border:1px solid var(--bd);margin-bottom:14px;">
+          <div class="h3" style="margin-bottom:14px;">Air vs Ocean</div>
+          <table class="comp-table"><thead><tr><th>Factor</th><th>Ocean</th><th>Air</th></tr></thead><tbody>
+            <tr><td>Transit Time</td><td>2–6 weeks</td><td class="yes">1–5 days</td></tr>
+            <tr><td>Cost per kg</td><td class="yes">Lower</td><td>Higher</td></tr>
+            <tr><td>Reliability</td><td>Weather risk</td><td class="yes">Very high</td></tr>
+          </tbody></table>
+        </div>
+        <div style="background:var(--f2);border-radius:var(--rl);padding:18px;border:1px solid var(--bd);">
+          <div style="font-family:var(--fh);font-size:13.5px;font-weight:700;color:var(--nv3);margin-bottom:10px;">Best cargo types for air</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;"><span class="pill">Electronics</span><span class="pill">Fashion</span><span class="pill">Perishables</span><span class="pill">E-commerce</span><span class="pill">Spare Parts</span><span class="pill">Medical Devices</span></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="sec bg-f1"><div class="sec-inner"><div class="cta-banner"><div><div class="cta-h">Need to ship fast?</div><div class="cta-p">Competitive air freight rates and real-time tracking.</div></div><button class="btn btn-wh btn-lg" onclick="go('contact')">Get an Air Quote →</button></div></div></div>
+</div></div>
+
+<!-- ══════════════════════════════════════
+  CUSTOMS
+══════════════════════════════════════ -->
+<div id="page-customs" class="page"><div class="pb">
+  <div class="svc-hero"><div class="sh-dots"></div><div class="sh-radial"></div><div class="sh-inner">
+    <div class="breadcrumb" onclick="go('home')"><span>Home</span><span class="breadcrumb-sep">/</span><span>Services</span><span class="breadcrumb-sep">/</span><span>Customs Brokerage</span></div>
+    <div class="pill" style="margin-bottom:16px;">📋 USA · India · UAE · Europe</div>
+    <h1>Clear Borders Without Bottlenecks</h1>
+    <p>Digital customs clearance backed by licensed brokers and AI-powered document validation — shipments that never get stuck.</p>
+    <div class="svc-btns"><button class="btn btn-or btn-lg" onclick="go('contact')">Get a Customs Quote</button></div>
+  </div></div>
+  <div class="sec bg-wh"><div class="sec-inner">
+    <div style="text-align:center;margin-bottom:36px;"><span class="ey">Coverage</span><h2 class="h2">Complete customs coverage</h2></div>
+    <div class="svc-grid" style="margin-bottom:44px;">
+      <div class="svc-card"><div class="svc-ico">🏷️</div><div class="svc-name">HS Classification</div><div class="svc-desc">Accurate tariff classification to optimise duties and avoid compliance penalties.</div></div>
+      <div class="svc-card"><div class="svc-ico">📑</div><div class="svc-name">Customs Entry</div><div class="svc-desc">Documentation preparation and submission for USA CBP, India CBIC, UAE, HMRC.</div></div>
+      <div class="svc-card"><div class="svc-ico">🔒</div><div class="svc-name">ISF Filing (USA)</div><div class="svc-desc">Importer Security Filing for all ocean imports — filed 24h+ before departure.</div></div>
+      <div class="svc-card"><div class="svc-ico">🧮</div><div class="svc-name">Duty Calculation</div><div class="svc-desc">Precise duties, taxes, and fees calculated before your shipment arrives.</div></div>
+      <div class="svc-card"><div class="svc-ico">🌐</div><div class="svc-name">Trade Advisory</div><div class="svc-desc">FTA optimisation, bonded warehousing, duty drawback — strategic compliance advice.</div></div>
+      <div class="svc-card"><div class="svc-ico">📊</div><div class="svc-name">Compliance Monitoring</div><div class="svc-desc">Ongoing monitoring of regulatory changes across all markets we serve.</div></div>
+    </div>
+    <table class="comp-table"><thead><tr><th>Country</th><th>Authority</th><th>Services</th></tr></thead><tbody>
+      <tr><td>🇺🇸 United States</td><td>CBP</td><td class="yes">ISF, Entry, Classification, Drawback</td></tr>
+      <tr><td>🇮🇳 India</td><td>CBIC / ICEGATE</td><td class="yes">Import / Export, GST</td></tr>
+      <tr><td>🇦🇪 UAE</td><td>Dubai Customs / FTA</td><td class="yes">Jebel Ali, VAT</td></tr>
+      <tr><td>🇬🇧 United Kingdom</td><td>HMRC / CDS</td><td class="yes">Post-Brexit Declarations</td></tr>
+      <tr><td>🇪🇺 European Union</td><td>ICS2</td><td class="yes">AEO, Import / Export</td></tr>
+    </tbody></table>
+  </div></div>
+  <div class="sec bg-f1"><div class="sec-inner"><div class="cta-banner"><div><div class="cta-h">Clear customs without the stress.</div><div class="cta-p">Expert digital brokerage, faster clearance, full compliance.</div></div><button class="btn btn-wh btn-lg" onclick="go('contact')">Talk to Our Customs Team →</button></div></div></div>
+</div></div>
+
+<!-- ══════════════════════════════════════
+  WHY
+══════════════════════════════════════ -->
+<div id="page-why" class="page"><div class="pb">
+  <div class="svc-hero"><div class="sh-dots"></div><div class="sh-radial"></div><div class="sh-inner">
+    <div class="breadcrumb" onclick="go('home')"><span>Home</span><span class="breadcrumb-sep">/</span><span>Why Xhipment</span></div>
+    <h1>Why Choose Xhipment? An Honest Comparison.</h1>
+    <p>We're not right for everyone. But for growing businesses shipping between Asia, India, and North America or Europe — we're built for this.</p>
+  </div></div>
+  <div class="sec bg-wh"><div class="sec-inner" style="max-width:860px;">
+    <span class="ey">vs Traditional Forwarder</span><h2 class="h2" style="margin-bottom:24px;">Digital-first vs the old way</h2>
+    <table class="comp-table" style="margin-bottom:48px;"><thead><tr><th>Capability</th><th>Traditional Forwarder</th><th>✓ Xhipment</th></tr></thead><tbody>
+      <tr><td>Rapid freight quoting</td><td class="no">✗ Email / phone · 24–48h</td><td class="yes">✓ Response within 2 hours</td></tr>
+      <tr><td>Real-time cargo tracking</td><td class="no">✗ Manual phone updates</td><td class="yes">✓ Live tracking dashboard</td></tr>
+      <tr><td>AI-transparent billing</td><td class="no">✗ Opaque surcharges</td><td class="yes">✓ Every charge locked &amp; itemised</td></tr>
+      <tr><td>Digital documentation</td><td class="no">✗ PDF email chains</td><td class="yes">✓ Automated on platform</td></tr>
+      <tr><td>Trade finance</td><td class="no">✗ Rarely offered</td><td class="yes">✓ Available on platform</td></tr>
+    </tbody></table>
+    <span class="ey">vs Flexport</span><h2 class="h2" style="margin-bottom:24px;">Built for India &amp; Asia trade</h2>
+    <table class="comp-table" style="margin-bottom:40px;"><thead><tr><th>Capability</th><th>Flexport</th><th>✓ Xhipment</th></tr></thead><tbody>
+      <tr><td>India origin specialisation</td><td>Limited</td><td class="yes">✓ Deep — FFFAI, MTO licensed</td></tr>
+      <tr><td>50+ India local agents</td><td>Limited</td><td class="yes">✓ Pan-India agent network</td></tr>
+      <tr><td>SME-friendly pricing</td><td>Enterprise-tier</td><td class="yes">✓ Competitive for SMEs</td></tr>
+      <tr><td>Amazon FBA from India</td><td>Limited</td><td class="yes">✓ End-to-end service</td></tr>
+      <tr><td>India timezone support</td><td class="no">✗</td><td class="yes">✓ Bengaluru-based team</td></tr>
+    </tbody></table>
+    <div style="text-align:center;"><button class="btn btn-or btn-lg" onclick="go('contact')">Talk to an Expert →</button></div>
+  </div></div>
+</div></div>
+
+<!-- ══════════════════════════════════════
+  ABOUT
+══════════════════════════════════════ -->
+<div id="page-about" class="page"><div class="pb">
+  <div class="svc-hero" style="background:linear-gradient(155deg,var(--blk) 0%,var(--nv3) 100%);"><div class="sh-dots"></div><div class="sh-radial"></div><div class="sh-inner">
+    <div class="pill" style="margin-bottom:18px;">🌍 Founded 2022 · Bengaluru &amp; Lewes, Delaware</div>
+    <h1>Simplifying Global Trade for Growing Businesses</h1>
+    <p>Built with one conviction: global trade should be as easy for a manufacturer in Bengaluru as it is for a Fortune 500 importer.</p>
+  </div></div>
+  <div class="sec bg-wh"><div class="sec-inner">
+    <div class="about-grid">
+      <div>
+        <span class="ey">Our Story</span>
+        <h2 class="h2" style="margin-bottom:14px;">Freight forwarding hadn't changed in decades. We changed it.</h2>
+        <p class="body-lg" style="margin-bottom:14px;">Quotes came by email. Tracking meant phone calls to shipping lines. Invoices were full of unexplained surcharges. Mistakes were expensive and opaque.</p>
+        <p class="body-lg" style="margin-bottom:14px;">Xhipment combines a digital platform with licensed freight operations, AI-enabled billing transparency, and 50+ local agents across trade corridors.</p>
+        <p class="body-lg">Backed by <strong>Better Capital, Good Capital</strong>, and <strong>Titan Capital</strong>.</p>
+      </div>
+      <div class="about-dark">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:14px;">Company Facts</div>
+        <div class="about-facts">
+          <div class="af"><div class="af-ico">📅</div><div><div class="af-val">2022</div><div class="af-lab">Year founded</div></div></div>
+          <div class="af"><div class="af-ico">🏢</div><div><div class="af-val">2 Offices</div><div class="af-lab">India &amp; USA</div></div></div>
+          <div class="af"><div class="af-ico">👥</div><div><div class="af-val">2,100+</div><div class="af-lab">Customers globally</div></div></div>
+          <div class="af"><div class="af-ico">🌐</div><div><div class="af-val">50+</div><div class="af-lab">Local agents</div></div></div>
+        </div>
+        <div style="margin-top:14px;font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:8px;">Licences</div>
+        <div class="cert-pills"><span class="cert-pill">FMC</span><span class="cert-pill">IATA</span><span class="cert-pill">MTO</span><span class="cert-pill">ISO</span><span class="cert-pill">FFFAI</span><span class="cert-pill">US DOT</span></div>
+      </div>
+    </div>
+  </div></div>
+</div></div>
+
+<!-- ══════════════════════════════════════
+  TRACK
+══════════════════════════════════════ -->
+<div id="page-track" class="page"><div class="pb">
+  <div class="track-hero">
+    <div class="sh-dots" style="opacity:0.5;"></div>
+    <div class="sh-radial"></div>
+    <div class="track-inner">
+      <div class="pill" style="margin-bottom:16px;">Real-Time Cargo Tracking</div>
+      <h1>Track Your Shipment</h1>
+      <p>Enter your Xhipment Quote ID or container number for live status updates.</p>
+      <div class="track-field">
+        <input class="track-inp" type="text" placeholder="Enter Quote ID or Container No. (try XH-2024-1234)" id="tid">
+        <button class="btn-tr" onclick="doTrack()">Track Now</button>
+      </div>
+      <p style="font-size:11.5px;color:rgba(255,255,255,0.22);margin-top:12px;">Example: XH-2024-1234 · MSKU8823411</p>
+    </div>
+  </div>
+  <div class="track-result" id="tresult">
+    <div class="tr-card">
+      <div class="tr-head"><div><div style="font-size:10px;color:rgba(255,255,255,0.30);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:3px;">Shipment ID</div><div class="tr-id">XH-2024-1234</div></div><div class="tr-badge">IN TRANSIT</div></div>
+      <div class="tr-meta">
+        <div><div class="tm-l">Origin</div><div class="tm-v">JNPT, Mumbai 🇮🇳</div></div>
+        <div><div class="tm-l">Destination</div><div class="tm-v">Los Angeles, USA 🇺🇸</div></div>
+        <div><div class="tm-l">ETD</div><div class="tm-v">Jun 01, 2026</div></div>
+        <div><div class="tm-l">ETA</div><div class="tm-v">Jun 21, 2026</div></div>
+      </div>
+      <div class="tr-meta" style="border-top:none;padding-top:0;">
+        <div><div class="tm-l">Container</div><div class="tm-v">MSKU8823411</div></div>
+        <div><div class="tm-l">Vessel</div><div class="tm-v">MSC SERENA</div></div>
+        <div><div class="tm-l">Mode</div><div class="tm-v">Ocean FCL · 40HC</div></div>
+        <div><div class="tm-l">Carrier</div><div class="tm-v">MSC</div></div>
+      </div>
+      <div class="tr-timeline">
+        <h3>Shipment Timeline</h3>
+        <div class="tl-item"><div class="tl-dot dn">✓</div><div style="flex:1;"><div class="tl-ev">Booking Confirmed</div><div class="tl-dt">JNPT, Nhava Sheva Terminal</div></div><span class="tl-time">May 27</span></div>
+        <div class="tl-item"><div class="tl-dot dn">✓</div><div style="flex:1;"><div class="tl-ev">Container Gated In</div><div class="tl-dt">JNPT NSIGT · MSKU8823411</div></div><span class="tl-time">May 30</span></div>
+        <div class="tl-item"><div class="tl-dot dn">✓</div><div style="flex:1;"><div class="tl-ev">Vessel Departed JNPT</div><div class="tl-dt">MSC SERENA · Voyage 428E</div></div><span class="tl-time">Jun 01</span></div>
+        <div class="tl-item"><div class="tl-dot ac">→</div><div style="flex:1;"><div class="tl-ev">In Transit — Arabian Sea</div><div class="tl-dt" style="color:var(--or);">On schedule · 1,840 nm from LA</div></div><span class="tl-time">Jun 05</span></div>
+        <div class="tl-item"><div class="tl-dot pd"></div><div style="flex:1;"><div class="tl-ev pd">Colombo Transshipment</div><div class="tl-dt">Expected Jun 08</div></div><span class="tl-time">ETA Jun 08</span></div>
+        <div class="tl-item"><div class="tl-dot pd"></div><div style="flex:1;"><div class="tl-ev pd">US Customs Clearance (CBP)</div><div class="tl-dt">ISF filed ✓</div></div><span class="tl-time">ETA Jun 20</span></div>
+        <div class="tl-item"><div class="tl-dot pd"></div><div style="flex:1;"><div class="tl-ev pd">Delivered — Los Angeles</div><div class="tl-dt">Drayage to consignee warehouse</div></div><span class="tl-time">ETA Jun 21</span></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══════════════════════════════════════
+  CONTACT
+══════════════════════════════════════ -->
+<div id="page-contact" class="page"><div class="pb">
+  <div class="sec bg-f1" style="padding-top:72px;"><div class="sec-inner">
+    <div class="contact-grid">
+      <div>
+        <span class="ey">Get in Touch</span>
+        <h2 class="h2" style="margin-bottom:12px;">We Make Logistics Simple.</h2>
+        <p class="body-lg" style="margin-bottom:32px;">Whether you need a freight quote, customs clearance, or a platform demo — our team is ready to help.</p>
+        <div class="office-card"><div class="office-head"><span class="office-flag">🇮🇳</span><div><div class="office-name">India Office</div><div class="office-region">Bengaluru, Karnataka</div></div></div><div class="office-detail"><span class="od-ico">📍</span>Level 3, 91Springboard, 80 Feet Rd, Indiranagar, Bengaluru 560038</div><div class="office-detail"><span class="od-ico">📧</span>support@xhipment.com</div><div class="office-detail"><span class="od-ico">🕐</span>Mon–Fri · 9:00 AM – 6:30 PM IST</div></div>
+        <div class="office-card"><div class="office-head"><span class="office-flag">🇺🇸</span><div><div class="office-name">USA Office</div><div class="office-region">Lewes, Delaware</div></div></div><div class="office-detail"><span class="od-ico">📍</span>16192 Coastal HWY, Lewes, DE 19958</div><div class="office-detail"><span class="od-ico">📧</span>support@xhipment.com</div><div class="office-detail"><span class="od-ico">🕐</span>Mon–Fri · 9:00 AM – 5:30 PM EST</div></div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;"><span class="pill">🚢 Ocean</span><span class="pill">✈️ Air</span><span class="pill">📋 Customs</span><span class="pill">📦 Amazon FBA</span></div>
+      </div>
+      <div class="cf-card">
+        <div class="cf-title">Request a Quote</div>
+        <div class="cf-sub">Our freight specialists respond within 2 business hours.</div>
+        <div class="fg-row"><div class="fg"><label>Full Name *</label><input type="text" placeholder="Your name"></div><div class="fg"><label>Company *</label><input type="text" placeholder="Company name"></div></div>
+        <div class="fg"><label>Business Email *</label><input type="email" placeholder="you@company.com"></div>
+        <div class="fg-row"><div class="fg"><label>I am a...</label><select><option>Exporter</option><option>Importer</option><option>Both</option><option>Freight Broker / Agent</option></select></div><div class="fg"><label>Preferred Mode</label><select><option>Ocean FCL</option><option>Ocean LCL</option><option>Air Freight</option><option>Customs Only</option><option>Amazon FBA</option><option>Not Sure</option></select></div></div>
+        <div class="fg"><label>Primary Trade Lane</label><input type="text" placeholder="e.g. India to USA, China to UK"></div>
+        <div class="fg"><label>Message</label><textarea placeholder="Tell us about your shipment — origin, destination, cargo type, volume, timeline..."></textarea></div>
+        <button class="btn-cf" onclick="submitCF(this)">Send Message →</button>
+        <p style="font-size:11.5px;color:var(--t3);text-align:center;margin-top:9px;">We never share your data.</p>
+      </div>
+    </div>
+  </div></div>
+</div></div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function setMode(el){
+  el.closest('.mrow').querySelectorAll('.mbtn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+}
+function faq(el){
+  const open=el.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(f=>f.classList.remove('open'));
+  if(!open)el.classList.add('open');
+}
+function doTrack(){
+  const v=document.getElementById('tid').value.trim();
+  if(!v){alert('Please enter a tracking ID.');return;}
+  const r=document.getElementById('tresult');
+  r.classList.add('show');
+  setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'start'}),60);
+}
+function submitCF(btn){
+  btn.textContent='✓ Message Sent!';btn.style.background='#059669';btn.disabled=true;
+  setTimeout(()=>{btn.textContent='Send Message →';btn.style.background='var(--or)';btn.disabled=false;},3000);
+}
+function showTab(tab){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+tab).classList.add('on');
+  event.target.classList.add('on');
+}
+window.addEventListener('scroll',()=>{
+  document.getElementById('main-nav').classList.toggle('scrolled',window.scrollY>6);
+});
+</script>
+</body>
+</html>
